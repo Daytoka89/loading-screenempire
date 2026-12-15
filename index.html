@@ -2,24 +2,32 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>L'Empire de Kuat — Terminal Datapad Holonet</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Share+Tech+Mono&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Empire de Kuat — Terminal Datapad Impérial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            /* Palette unifiée Terminal Impérial Kuat / Holonet */
-            --bg-dark:       #070c13;
-            --bg-panel:      rgba(10, 17, 27, 0.90);
-            --bg-header:     rgba(12, 21, 34, 0.96);
-            --cyan-main:     #00d2ff;
-            --cyan-bright:   #5ce1ff;
-            --cyan-dim:      rgba(0, 185, 235, 0.35);
-            --gold-kuat:     #f5b42d;
-            --gold-dim:      rgba(245, 180, 45, 0.45);
-            --green-ok:      #23dc82;
-            --text-main:     #ecf5ff;
-            --text-muted:    #8aafce;
-            --grid-line:     rgba(0, 195, 255, 0.055);
+            /* Palette Impériale Kuat : Rouge Cramoisi, Sombre Obsidienne & Blanc Pur */
+            --bg-obsidian:     #060709;
+            --bg-panel:        rgba(12, 14, 19, 0.90);
+            --bg-header:       rgba(17, 19, 26, 0.96);
+            --bg-elevated:     rgba(24, 27, 36, 0.88);
+
+            --crimson-core:    #e11d2a;
+            --crimson-bright:  #ff3341;
+            --crimson-dark:    #7f0c14;
+            --crimson-glow:    rgba(225, 29, 42, 0.42);
+            --crimson-border:  rgba(225, 29, 42, 0.45);
+            --crimson-subtle:  rgba(225, 29, 42, 0.14);
+
+            --white-stark:     #ffffff;
+            --white-soft:      #f1f5f9;
+            --white-muted:     #a3adb9;
+            --white-line:      rgba(255, 255, 255, 0.16);
+
+            --grid-red:        rgba(225, 29, 42, 0.055);
+            --grid-white:      rgba(255, 255, 255, 0.025);
         }
 
         * {
@@ -28,87 +36,123 @@
             padding: 0;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            height: 100%;
             overflow: hidden;
-            background: var(--bg-dark) url("background.png") no-repeat center center fixed;
+            background-color: var(--bg-obsidian);
+            background-image: url("background.png");
+            background-repeat: no-repeat;
+            background-position: center center;
             background-size: cover;
-            font-family: 'Roboto', sans-serif;
-            color: var(--text-main);
-            height: 100vh;
-            width: 100vw;
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--white-stark);
             user-select: none;
         }
 
-        /* Grille holographique + assombrissement tactique */
+        /* Couche atmosphérique sombre + grille orbitale Kuat */
         #overlay {
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(circle at 50% 45%, rgba(10, 22, 38, 0.55) 0%, rgba(5, 9, 15, 0.94) 100%),
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 100% 100%, 34px 34px, 34px 34px;
+                radial-gradient(circle at 50% 42%, rgba(28, 10, 14, 0.58) 0%, rgba(5, 6, 9, 0.94) 100%),
+                linear-gradient(var(--grid-red) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-red) 1px, transparent 1px),
+                linear-gradient(var(--grid-white) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-white) 1px, transparent 1px);
+            background-size: 100% 100%, 72px 72px, 72px 72px, 24px 24px, 24px 24px;
             z-index: 1;
-        }
-
-        /* Scanlines discrètes */
-        #overlay::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(
-                to bottom,
-                rgba(0, 210, 255, 0.025),
-                rgba(0, 210, 255, 0.025) 1px,
-                transparent 1px,
-                transparent 4px
-            );
             pointer-events: none;
         }
 
+        /* Ligne de balayage tactique rouge */
+        #scan-beam {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 51, 65, 0.45), rgba(255, 255, 255, 0.65), rgba(255, 51, 65, 0.45), transparent);
+            box-shadow: 0 0 18px var(--crimson-glow);
+            z-index: 2;
+            pointer-events: none;
+            animation: scanSweep 9s linear infinite;
+        }
+
+        @keyframes scanSweep {
+            0%   { top: -4px; opacity: 0; }
+            8%   { opacity: 0.75; }
+            92%  { opacity: 0.75; }
+            100% { top: 100vh; opacity: 0; }
+        }
+
+        /* Scanlines subtiles & vignettage profond */
         #ambient-vignette {
             position: fixed;
             inset: 0;
-            box-shadow: inset 0 0 140px rgba(3, 6, 12, 0.95);
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.015),
+                rgba(255, 255, 255, 0.015) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.96);
             pointer-events: none;
             z-index: 2;
         }
 
-        /* Cadre Datapad Impérial */
-        .datapad-box {
+        /* Panneau modulaire Kuat Drive Yards avec angles biseautés & repères blancs/rouges */
+        .kuat-panel {
             position: relative;
             background: var(--bg-panel);
-            border: 1px solid var(--cyan-dim);
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(0, 185, 235, 0.06);
-            border-radius: 8px;
+            border: 1px solid var(--crimson-border);
+            box-shadow:
+                0 12px 38px rgba(0, 0, 0, 0.75),
+                inset 0 0 28px rgba(225, 29, 42, 0.06);
+            clip-path: polygon(
+                14px 0,
+                calc(100% - 14px) 0,
+                100% 14px,
+                100% calc(100% - 14px),
+                calc(100% - 14px) 100%,
+                14px 100%,
+                0 calc(100% - 14px),
+                0 14px
+            );
             overflow: hidden;
         }
 
-        .datapad-box::before,
-        .datapad-box::after {
+        /* Liseré supérieur blanc/rouge de précision */
+        .kuat-panel::before {
             content: "";
             position: absolute;
-            width: 14px;
-            height: 14px;
-            border-color: var(--gold-kuat);
-            border-style: solid;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .datapad-box::before {
             top: 0;
-            left: 0;
-            border-width: 2px 0 0 2px;
+            left: 16px;
+            right: 16px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--crimson-core), var(--white-stark) 50%, var(--crimson-core));
+            opacity: 0.75;
+            z-index: 6;
+            pointer-events: none;
         }
 
-        .datapad-box::after {
-            bottom: 0;
-            right: 0;
-            border-width: 0 2px 2px 0;
+        /* Marqueur d'angle inférieur droit */
+        .kuat-panel::after {
+            content: "";
+            position: absolute;
+            bottom: 6px;
+            right: 14px;
+            width: 10px;
+            height: 10px;
+            border-right: 2px solid var(--white-stark);
+            border-bottom: 2px solid var(--crimson-bright);
+            z-index: 6;
+            pointer-events: none;
         }
 
-        /* STRUCTURE PRINCIPALE */
+        /* =========================================================
+           STRUCTURE PRINCIPALE DU HUD
+        ========================================================= */
         #main-hud {
             position: relative;
             z-index: 3;
@@ -117,91 +161,141 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 22px 30px;
-            gap: 16px;
+            padding: 18px 26px;
+            gap: 14px;
         }
 
         /* =========================================================
-           EN-TÊTE DU DATAPAD
+           EN-TÊTE DE COMMANDEMENT KUAT
         ========================================================= */
         .hud-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--bg-header);
-            border-bottom: 2px solid var(--gold-kuat);
+            background: linear-gradient(90deg, rgba(22, 12, 16, 0.96) 0%, rgba(14, 16, 22, 0.96) 55%, rgba(20, 12, 15, 0.96) 100%);
+            border-bottom: 2px solid var(--crimson-core);
             padding: 12px 24px;
             flex-shrink: 0;
-        }
-
-        .hud-header::before {
-            border-color: var(--cyan-main);
+            gap: 20px;
         }
 
         .header-left {
             display: flex;
             align-items: center;
             gap: 18px;
+            min-width: 0;
+        }
+
+        .logo-frame {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(8, 9, 13, 0.92);
+            border: 1px solid var(--white-line);
+            box-shadow: 0 0 18px rgba(225, 29, 42, 0.28), inset 0 0 10px rgba(225, 29, 42, 0.2);
+        }
+
+        .logo-frame::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border: 1px solid var(--crimson-core);
+            clip-path: polygon(0 0, 12px 0, 12px 2px, 2px 2px, 2px 12px, 0 12px);
+            pointer-events: none;
         }
 
         #logo {
-            width: 62px;
-            height: 62px;
+            width: 52px;
+            height: 52px;
             object-fit: contain;
-            border: 1px solid var(--gold-dim);
-            border-radius: 6px;
-            padding: 4px;
-            background: rgba(7, 13, 22, 0.85);
-            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.35));
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25)) drop-shadow(0 0 12px rgba(225, 29, 42, 0.45));
+        }
+
+        .title-block {
+            min-width: 0;
         }
 
         #title {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: 26px;
+            font-size: clamp(20px, 2.3vw, 28px);
             letter-spacing: 3px;
-            color: #ffffff;
-            text-shadow: 0 0 14px rgba(0, 210, 255, 0.45);
+            color: var(--white-stark);
+            text-shadow: 0 0 18px rgba(225, 29, 42, 0.55);
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #title .accent-slash {
+            color: var(--crimson-bright);
+            margin-right: 8px;
         }
 
         #subtitle {
             font-family: 'Share Tech Mono', monospace;
-            font-size: 13px;
-            color: var(--gold-kuat);
-            letter-spacing: 2.5px;
-            margin-top: 4px;
+            font-size: 12.5px;
+            color: var(--white-soft);
+            letter-spacing: 2px;
+            margin-top: 6px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .status-beacon {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(225, 29, 42, 0.18);
+            border: 1px solid rgba(255, 51, 65, 0.55);
+            color: var(--white-stark);
+            padding: 1px 8px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
         }
 
         .pulse-dot {
             display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--green-ok);
-            box-shadow: 0 0 8px var(--green-ok);
-            animation: pulse 1.4s infinite;
+            width: 7px;
+            height: 7px;
+            background: var(--crimson-bright);
+            box-shadow: 0 0 10px var(--crimson-bright);
+            transform: rotate(45deg);
+            animation: pulseRed 1.3s infinite;
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.85); }
+        @keyframes pulseRed {
+            0%, 100% { opacity: 1; transform: rotate(45deg) scale(1); }
+            50%      { opacity: 0.35; transform: rotate(45deg) scale(0.75); }
         }
 
         .header-right {
             text-align: right;
             font-family: 'Share Tech Mono', monospace;
-            font-size: 13px;
+            font-size: 12.5px;
             line-height: 1.65;
-            color: var(--text-muted);
-            border-left: 3px solid var(--gold-kuat);
-            padding-left: 18px;
+            color: var(--white-muted);
+            border-right: 3px solid var(--crimson-core);
+            padding-right: 18px;
+            flex-shrink: 0;
         }
 
-        .hl-gold { color: var(--gold-kuat); font-weight: bold; }
-        .hl-cyan { color: var(--cyan-main); font-weight: bold; }
+        .hl-red {
+            color: var(--crimson-bright);
+            font-weight: bold;
+        }
+
+        .hl-white {
+            color: var(--white-stark);
+            font-weight: bold;
+        }
 
         /* =========================================================
            CORPS CENTRAL : CONSOLE GAUCHE + JOURNAL DE R2 DROITE
@@ -209,8 +303,8 @@
         .hud-workspace {
             flex: 1;
             display: grid;
-            grid-template-columns: 38% 1fr;
-            gap: 18px;
+            grid-template-columns: 37% 1fr;
+            gap: 16px;
             min-height: 0;
         }
 
@@ -218,30 +312,31 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--bg-header);
-            padding: 9px 16px;
-            border-bottom: 1px solid var(--cyan-dim);
+            background: linear-gradient(90deg, rgba(28, 12, 16, 0.95) 0%, rgba(16, 19, 27, 0.96) 100%);
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--crimson-border);
             font-family: 'Orbitron', sans-serif;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.6px;
+            flex-shrink: 0;
         }
 
-        .panel-topbar .tag-gold {
-            color: var(--gold-kuat);
+        .panel-topbar .tag-red {
+            color: var(--crimson-bright);
         }
 
-        .panel-topbar .tag-cyan {
-            color: var(--cyan-main);
+        .panel-topbar .tag-white {
+            color: var(--white-soft);
             font-family: 'Share Tech Mono', monospace;
-            font-size: 12px;
+            font-size: 11.5px;
+            letter-spacing: 1.2px;
         }
 
-        /* COLONNE GAUCHE : TERMINAL & TÉLÉMÉTRIE */
-        .left-column {
+        /* COLONNE GAUCHE : TÉLÉMÉTRIE & LOGS HOLONET */
+        #terminal-panel {
             display: flex;
             flex-direction: column;
-            gap: 14px;
             min-height: 0;
         }
 
@@ -249,90 +344,122 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            padding: 12px 14px;
-            background: rgba(7, 13, 21, 0.75);
-            border-bottom: 1px solid rgba(0, 185, 235, 0.18);
+            padding: 12px 16px;
+            background: rgba(9, 11, 15, 0.78);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
         }
 
         .tele-item {
-            background: rgba(13, 23, 37, 0.85);
-            border: 1px solid rgba(0, 185, 235, 0.22);
-            border-left: 3px solid var(--cyan-main);
-            border-radius: 4px;
-            padding: 7px 10px;
+            background: var(--bg-elevated);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--crimson-core);
+            padding: 8px 11px;
+            position: relative;
         }
 
-        .tele-item.gold-accent {
-            border-left-color: var(--gold-kuat);
+        .tele-item.white-accent {
+            border-left-color: var(--white-stark);
         }
 
         .tele-label {
             font-family: 'Share Tech Mono', monospace;
             font-size: 10px;
-            color: var(--text-muted);
-            letter-spacing: 1px;
+            color: var(--white-muted);
+            letter-spacing: 1.3px;
         }
 
         .tele-val {
             font-family: 'Orbitron', sans-serif;
             font-size: 12px;
             font-weight: 800;
-            color: var(--text-main);
-            margin-top: 2px;
+            color: var(--white-stark);
+            margin-top: 3px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        #terminal-panel {
-            flex: 1;
+        .tele-subbar {
             display: flex;
-            flex-direction: column;
-            min-height: 0;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 16px;
+            background: rgba(225, 29, 42, 0.08);
+            border-bottom: 1px solid var(--crimson-border);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--white-muted);
+            flex-shrink: 0;
+        }
+
+        .tele-subbar strong {
+            color: var(--white-stark);
         }
 
         #terminal-body {
             flex: 1;
-            padding: 14px 16px;
+            padding: 14px 18px;
             overflow: hidden;
             font-family: 'Share Tech Mono', monospace;
-            font-size: 13.5px;
-            line-height: 1.75;
-            color: #d8ecff;
+            font-size: 13px;
+            line-height: 1.72;
+            color: var(--white-soft);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
+            background:
+                radial-gradient(circle at bottom left, rgba(225, 29, 42, 0.08), transparent 65%),
+                rgba(6, 7, 10, 0.72);
+        }
+
+        #log {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
 
         .log-entry {
             opacity: 0;
-            animation: slideLog 0.25s ease-out forwards;
+            animation: slideLog 0.22s ease-out forwards;
             word-break: break-word;
+            padding: 1px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
         }
 
         .log-entry::before {
-            content: "▸ [KDY-NET] ";
-            color: var(--gold-kuat);
+            content: "▸ [KDY-7E] ";
+            color: var(--crimson-bright);
             font-weight: bold;
         }
 
         @keyframes slideLog {
-            from { transform: translateX(-6px); opacity: 0; }
-            to   { transform: translateX(0); opacity: 0.95; }
+            from { transform: translateX(-8px); opacity: 0; }
+            to   { transform: translateX(0); opacity: 0.96; }
         }
 
         .cursor-line {
-            margin-top: 4px;
-            color: var(--cyan-main);
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.14);
+            color: var(--white-stark);
+            font-size: 12px;
+            letter-spacing: 0.8px;
+        }
+
+        .cursor-line .prompt-red {
+            color: var(--crimson-bright);
+            font-weight: bold;
         }
 
         #cursor {
-            animation: blink 0.85s infinite;
+            color: var(--crimson-bright);
+            animation: blinkCursor 0.85s infinite;
         }
 
-        @keyframes blink {
+        @keyframes blinkCursor {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+            50%      { opacity: 0; }
         }
 
         /* =========================================================
@@ -342,97 +469,135 @@
             display: flex;
             flex-direction: column;
             min-height: 0;
-            border-color: var(--gold-dim);
+            border-color: var(--crimson-border);
         }
 
         .r2-topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(90deg, rgba(16, 28, 46, 0.98) 0%, rgba(11, 20, 34, 0.98) 100%);
+            background: linear-gradient(90deg, rgba(32, 12, 17, 0.97) 0%, rgba(15, 17, 23, 0.98) 65%, rgba(28, 12, 16, 0.97) 100%);
             padding: 10px 18px;
-            border-bottom: 1px solid var(--gold-dim);
+            border-bottom: 1px solid var(--crimson-border);
             flex-shrink: 0;
+            gap: 12px;
         }
 
         .r2-title-group {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
+            min-width: 0;
         }
 
         .r2-badge {
-            background: rgba(245, 180, 45, 0.16);
-            border: 1px solid var(--gold-kuat);
-            color: var(--gold-kuat);
+            background: var(--crimson-core);
+            border: 1px solid var(--white-stark);
+            color: var(--white-stark);
             font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 4px;
-            letter-spacing: 1px;
+            padding: 3px 9px;
+            letter-spacing: 1.2px;
+            box-shadow: 0 0 12px rgba(225, 29, 42, 0.5);
+            flex-shrink: 0;
         }
 
         .r2-heading {
             font-family: 'Orbitron', sans-serif;
-            font-size: 14px;
+            font-size: clamp(12.5px, 1.35vw, 15px);
             font-weight: 900;
-            color: #ffffff;
+            color: var(--white-stark);
             letter-spacing: 1.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .r2-heading .r2-slash {
+            color: var(--crimson-bright);
         }
 
         .r2-meta {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 12px;
-            color: var(--cyan-bright);
+            color: var(--white-stark);
+            flex-shrink: 0;
+        }
+
+        #r2-page-indicator {
+            padding: 2px 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--white-stark);
         }
 
         .r2-nav-btn {
-            background: rgba(0, 210, 255, 0.12);
-            border: 1px solid var(--cyan-dim);
-            color: var(--text-main);
+            background: rgba(225, 29, 42, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: var(--white-stark);
             font-family: 'Share Tech Mono', monospace;
-            font-size: 12px;
-            padding: 3px 9px;
-            border-radius: 4px;
+            font-size: 11.5px;
+            padding: 4px 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
+            letter-spacing: 0.5px;
         }
 
         .r2-nav-btn:hover {
-            background: rgba(0, 210, 255, 0.28);
-            border-color: var(--cyan-main);
+            background: var(--crimson-core);
+            border-color: var(--white-stark);
+            box-shadow: 0 0 12px rgba(225, 29, 42, 0.55);
         }
 
-        /* Barre de temps d'affichage de l'image R2 */
+        .r2-nav-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Barre de temps d'affichage de l'archive R2 */
         .r2-timer-track {
             width: 100%;
             height: 3px;
-            background: rgba(6, 11, 18, 0.9);
+            background: rgba(8, 9, 13, 0.95);
             flex-shrink: 0;
         }
 
         #r2-timer-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--cyan-main), var(--gold-kuat));
+            background: linear-gradient(90deg, var(--crimson-core), var(--crimson-bright) 65%, var(--white-stark));
+            box-shadow: 0 0 8px rgba(225, 29, 42, 0.65);
             transition: width 0.25s linear;
         }
 
-        /* Zone d'affichage de l'image du Journal de R2 (Grand format lisible) */
+        /* Zone d'affichage de l'image du Journal de R2 */
         .r2-viewport {
             position: relative;
             flex: 1;
             min-height: 0;
-            background: radial-gradient(circle at center, rgba(13, 25, 42, 0.85) 0%, rgba(5, 10, 17, 0.98) 100%);
+            background:
+                radial-gradient(circle at center, rgba(35, 13, 18, 0.72) 0%, rgba(7, 8, 12, 0.97) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 12px;
+            padding: 14px;
             overflow: hidden;
+        }
+
+        /* Coin technique supérieur gauche & inférieur droit dans le viewport */
+        .r2-viewport::before {
+            content: "ARCHIVE R2 // LECTURE OPTIQUE";
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.45);
+            pointer-events: none;
         }
 
         #r2-image {
@@ -441,64 +606,84 @@
             width: auto;
             height: auto;
             object-fit: contain;
-            border-radius: 4px;
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            box-shadow: 0 0 28px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 210, 255, 0.14);
-            transition: opacity 0.35s ease;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow:
+                0 0 32px rgba(0, 0, 0, 0.9),
+                0 0 18px rgba(225, 29, 42, 0.22);
+            transition: opacity 0.32s ease;
         }
 
-        /* Message affiché si aucune image n'est encore chargée */
+        /* Message affiché si l'image n'est pas disponible */
         #r2-fallback {
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 30px;
-            border: 1px dashed var(--gold-dim);
-            border-radius: 6px;
-            background: rgba(10, 18, 30, 0.7);
-            max-width: 520px;
+            padding: 28px 34px;
+            border: 1px dashed rgba(255, 51, 65, 0.65);
+            background: rgba(14, 15, 21, 0.88);
+            max-width: 540px;
         }
 
         #r2-fallback h3 {
             font-family: 'Orbitron', sans-serif;
-            color: var(--gold-kuat);
-            font-size: 16px;
+            color: var(--white-stark);
+            font-size: 15px;
             margin-bottom: 10px;
             letter-spacing: 1.5px;
         }
 
+        #r2-fallback h3 span {
+            color: var(--crimson-bright);
+        }
+
         #r2-fallback p {
             font-family: 'Share Tech Mono', monospace;
-            color: var(--text-muted);
-            font-size: 13px;
-            line-height: 1.6;
+            color: var(--white-muted);
+            font-size: 12.5px;
+            line-height: 1.65;
+        }
+
+        #r2-fallback strong {
+            color: var(--white-stark);
         }
 
         .r2-footer-caption {
-            background: rgba(7, 13, 21, 0.94);
-            border-top: 1px solid rgba(0, 185, 235, 0.22);
-            padding: 7px 16px;
+            background: rgba(10, 12, 17, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 8px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 14px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 12px;
-            color: var(--text-muted);
+            color: var(--white-muted);
             flex-shrink: 0;
         }
 
         #r2-caption-text {
-            color: var(--text-main);
+            color: var(--white-stark);
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .r2-stamp {
+            color: var(--crimson-bright);
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            flex-shrink: 0;
         }
 
         /* =========================================================
-           PIED DE PAGE : BARRE DE PROGRESSION
+           PIED DE PAGE : BARRE DE CHARGEMENT IMPÉRIALE
         ========================================================= */
         .hud-footer {
-            background: var(--bg-header);
-            border-top: 2px solid var(--cyan-dim);
+            background: linear-gradient(90deg, rgba(16, 18, 25, 0.97) 0%, rgba(26, 11, 15, 0.97) 100%);
+            border-top: 2px solid var(--crimson-core);
             padding: 12px 24px;
             flex-shrink: 0;
         }
@@ -507,49 +692,121 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
             margin-bottom: 8px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 13px;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
         }
 
         #status {
-            color: var(--text-main);
+            color: var(--white-soft);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         #counter {
             font-family: 'Orbitron', sans-serif;
-            color: var(--gold-kuat);
-            font-weight: 800;
-            font-size: 14px;
+            color: var(--white-stark);
+            background: var(--crimson-core);
+            padding: 2px 10px;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            box-shadow: 0 0 12px rgba(225, 29, 42, 0.45);
         }
 
         #progress-container {
             width: 100%;
             height: 14px;
-            background: rgba(5, 9, 15, 0.95);
-            border: 1px solid var(--cyan-dim);
-            border-radius: 3px;
+            background: rgba(5, 6, 9, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.24);
             padding: 2px;
             overflow: hidden;
+            position: relative;
         }
 
         #progress {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #006699 0%, var(--cyan-main) 60%, var(--gold-kuat) 100%);
-            box-shadow: 0 0 12px rgba(0, 210, 255, 0.55);
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--crimson-core),
+                var(--crimson-core) 10px,
+                var(--crimson-bright) 10px,
+                var(--crimson-bright) 16px
+            );
+            box-shadow: 0 0 16px rgba(225, 29, 42, 0.75);
             transition: width 0.25s ease-out;
+            position: relative;
+        }
+
+        #progress::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--white-stark);
+            box-shadow: 0 0 10px var(--white-stark);
         }
 
         .hud-meta {
             display: flex;
             justify-content: space-between;
+            gap: 16px;
             margin-top: 8px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 11px;
-            color: var(--text-muted);
-            letter-spacing: 1.5px;
+            color: var(--white-muted);
+            letter-spacing: 1.4px;
+        }
+
+        .hud-meta span strong {
+            color: var(--white-stark);
+        }
+
+        /* Adaptation responsive pour écrans compacts */
+        @media (max-width: 1024px) {
+            html, body {
+                overflow: auto;
+                height: auto;
+                min-height: 100vh;
+            }
+
+            #main-hud {
+                height: auto;
+                min-height: 100vh;
+                padding: 14px;
+            }
+
+            .hud-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-right {
+                text-align: left;
+                border-right: none;
+                border-left: 3px solid var(--crimson-core);
+                padding-right: 0;
+                padding-left: 14px;
+            }
+
+            .hud-workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .r2-viewport {
+                min-height: 280px;
+            }
+
+            #terminal-body {
+                min-height: 180px;
+            }
         }
     </style>
 </head>
@@ -557,72 +814,85 @@
 <body>
 
 <div id="overlay"></div>
+<div id="scan-beam"></div>
 <div id="ambient-vignette"></div>
 
 <div id="main-hud">
 
-    <!-- EN-TÊTE IMPÉRIAL KUAT -->
-    <header class="hud-header datapad-box">
+    <!-- EN-TÊTE DE COMMANDEMENT IMPÉRIAL KUAT -->
+    <header class="hud-header kuat-panel">
         <div class="header-left">
-            <img id="logo" src="logo.png" alt="Insigne Empire de Kuat" onerror="this.style.display='none'">
-            <div>
-                <div id="title">L'EMPIRE DE KUAT</div>
-                <div id="subtitle"><span class="pulse-dot"></span> FLOTTE AQUIS 7E ARMÉE • TERMINAL DATAPAD HOLONET</div>
+            <div class="logo-frame">
+                <img id="logo" src="logo.png" alt="Insigne L'Empire de Kuat" onerror="this.style.display='none'">
+            </div>
+            <div class="title-block">
+                <div id="title"><span class="accent-slash">//</span>L'EMPIRE DE KUAT</div>
+                <div id="subtitle">
+                    <span class="status-beacon"><span class="pulse-dot"></span> LIAISON ACTIVE</span>
+                    <span>FLOTTE AQUIS 7E ARMÉE • CHANTIERS NAVALS KUAT</span>
+                </div>
             </div>
         </div>
         <div class="header-right">
-            AFFILIATION : <span class="hl-gold">CONSEIL SOUVERAIN DE KUAT</span><br>
-            LIAISON : <span class="hl-cyan">SYNCHRONISATION FLOTTE EN COURS</span><br>
-            CANAL RADIO : <span class="hl-gold">discord.gg/gP6PTu6hmz</span>
+            AUTORITÉ : <span class="hl-white">CONSEIL SOUVERAIN DE KUAT</span><br>
+            RÉSEAU : <span class="hl-red">HOLONET IMPÉRIAL — SECTEUR KUAT</span><br>
+            FRÉQUENCE : <span class="hl-white">discord.gg/gP6PTu6hmz</span>
         </div>
     </header>
 
-    <!-- ESPACE DE TRAVAIL CENTRAL : CONSOLE + JOURNAL DE R2 -->
+    <!-- ESPACE CENTRAL : CONSOLE TÉLÉMÉTRIQUE GAUCHE + JOURNAL DE R2 DROITE -->
     <main class="hud-workspace">
 
         <!-- COLONNE GAUCHE : TÉLÉMÉTRIE & LOGS -->
-        <section id="terminal-panel" class="datapad-box">
+        <section id="terminal-panel" class="kuat-panel">
             <div class="panel-topbar">
-                <span class="tag-gold">// CONSOLE DE LIAISON HOLONET</span>
-                <span class="tag-cyan">CRYPTAGE KDY-9</span>
+                <span class="tag-red">// CONSOLE DE LIAISON HOLONET</span>
+                <span class="tag-white">CHIFFREMENT KDY-01</span>
             </div>
 
             <div class="telemetry-grid">
-                <div class="tele-item gold-accent">
+                <div class="tele-item">
                     <div class="tele-label">SECTEUR / CARTE</div>
                     <div class="tele-val" id="info-map">CHARGEMENT...</div>
                 </div>
-                <div class="tele-item">
+                <div class="tele-item white-accent">
                     <div class="tele-label">CAPACITÉ FLOTTE</div>
-                    <div class="tele-val" id="info-slots">--- SLOTS</div>
+                    <div class="tele-val" id="info-slots">--- EFFECTIFS</div>
                 </div>
-                <div class="tele-item">
+                <div class="tele-item white-accent">
                     <div class="tele-label">PROTOCOLE</div>
                     <div class="tele-val" id="info-gamemode">STARWARS RP</div>
                 </div>
-                <div class="tele-item gold-accent">
-                    <div class="tele-label">STATUT AUDIO</div>
-                    <div class="tele-val" id="info-audio">CANAL ACTIF</div>
+                <div class="tele-item">
+                    <div class="tele-label">CANAL AUDIO</div>
+                    <div class="tele-val" id="info-audio">EN ATTENTE</div>
                 </div>
+            </div>
+
+            <div class="tele-subbar">
+                <span>UNITÉ : <strong>FLOTTE AQUIS — 7E ARMÉE</strong></span>
+                <span>FICHIERS : <strong id="info-files-count">000</strong></span>
             </div>
 
             <div id="terminal-body">
                 <div id="log"></div>
-                <div class="cursor-line">&gt; EN ATTENTE DE PAQUETS HOLONET <span id="cursor">█</span></div>
+                <div class="cursor-line">
+                    <span class="prompt-red">KDY@KUAT-NET:~#</span> SYNCHRONISATION DES PAQUETS <span id="cursor">█</span>
+                </div>
             </div>
         </section>
 
         <!-- COLONNE DROITE : GRAND ÉCRAN JOURNAL DE R2 -->
-        <section id="r2-journal-panel" class="datapad-box">
+        <section id="r2-journal-panel" class="kuat-panel">
             <div class="r2-topbar">
                 <div class="r2-title-group">
                     <span class="r2-badge">ARCHIVE DROID</span>
-                    <span class="r2-heading">JOURNAL DE R2 // RAPPORT DE CAMPAGNE</span>
+                    <span class="r2-heading">JOURNAL DE R2 <span class="r2-slash">//</span> RAPPORT DE CAMPAGNE</span>
                 </div>
                 <div class="r2-meta">
                     <span id="r2-page-indicator">ENTRÉE 01 / 01</span>
-                    <button class="r2-nav-btn" onclick="prevR2Entry()">◄ PRÉC.</button>
-                    <button class="r2-nav-btn" onclick="nextR2Entry()">SUIV. ►</button>
+                    <button type="button" class="r2-nav-btn" onclick="prevR2Entry()">◄ PRÉC.</button>
+                    <button type="button" class="r2-nav-btn" onclick="nextR2Entry()">SUIV. ►</button>
                 </div>
             </div>
 
@@ -631,36 +901,36 @@
             </div>
 
             <div class="r2-viewport">
-                <img id="r2-image" src="" alt="Journal de R2">
+                <img id="r2-image" src="" alt="Journal de R2 — Archive de Campagne">
                 <div id="r2-fallback">
-                    <h3>ARCHIVE MÉMOIRE R2-D2 EN ATTENTE</h3>
+                    <h3>ARCHIVE MÉMOIRE R2 <span>// SIGNAL INDISPONIBLE</span></h3>
                     <p>
-                        Place ton image dans le dossier du loading screen (ex: <strong>journal_r2_1.png</strong>)<br>
-                        et renseigne son nom dans la liste <strong>R2_JOURNAL_ENTRIES</strong> du fichier HTML.
+                        Placez vos visuels dans le dossier du loading screen (ex. <strong>journal_r2_1.png</strong>)<br>
+                        et renseignez leurs chemins dans <strong>R2_JOURNAL_ENTRIES</strong>.
                     </p>
                 </div>
             </div>
 
             <div class="r2-footer-caption">
-                <span id="r2-caption-text">TRANSMISSION MÉMOIRE ASTROMECH — LECTURE HAUTE DÉFINITION</span>
-                <span class="hl-gold">DATAPAD IMPÉRIAL // ARCHIVE OFFICIELLE</span>
+                <span id="r2-caption-text">TRANSMISSION MÉMOIRE ASTROMECH — HAUTE DÉFINITION</span>
+                <span class="r2-stamp">KUAT DRIVE YARDS // ARCHIVE</span>
             </div>
         </section>
 
     </main>
 
-    <!-- PIED DE PAGE : BARRE DE CHARGEMENT -->
-    <footer class="hud-footer datapad-box">
+    <!-- PIED DE PAGE : BARRE DE PROGRESSION IMPÉRIALE -->
+    <footer class="hud-footer kuat-panel">
         <div id="status-container">
-            <span id="status">Initialisation du terminal tactique Kuat...</span>
+            <span id="status">Initialisation du terminal tactique de l'Empire de Kuat...</span>
             <span id="counter">0%</span>
         </div>
         <div id="progress-container">
             <div id="progress"></div>
         </div>
         <div class="hud-meta">
-            <div>ACCÈS IMPÉRIAL : CANAL CRYPTÉ CLASSIFIÉ HAOT</div>
-            <div>FRÉQUENCE HOLONET : 187.9 MHZ • SECTEUR KUAT</div>
+            <span>ACCÈS CLASSIFIÉ : <strong>COMMANDEMENT CENTRAL DE KUAT</strong></span>
+            <span>LIAISON ORBITALE : <strong>CHANTIERS NAVALS — 7E ARMÉE</strong></span>
         </div>
     </footer>
 
@@ -673,14 +943,14 @@
 <script>
     /* =========================================================================
        CONFIGURATION DU "JOURNAL DE R2"
-       Ajoute ici autant d'images que tu le souhaites (fichiers locaux ou liens URL)
+       Ajoutez vos images (fichiers locaux ou URLs) et légendes ci-dessous.
        ========================================================================= */
     const R2_JOURNAL_ENTRIES = [
-    { image: "journal_r2_1.png", caption: "ENTRÉE #01 — RAPPORT DE LA FLOTTE" },
-    { image: "journal_r2_2.png", caption: "ENTRÉE #02 — SITUATION AU CHANTIER NAVAL" }
-];
+        { image: "journal_r2_1.png", caption: "ENTRÉE #01 — RAPPORT DE LA FLOTTE AQUIS" },
+        { image: "journal_r2_2.png", caption: "ENTRÉE #02 — SITUATION AUX CHANTIERS NAVALS DE KUAT" }
+    ];
 
-    const R2_SLIDE_DURATION = 12000; // Durée d'affichage par image en ms (12 secondes)
+    const R2_SLIDE_DURATION = 12000; // Durée d'affichage par entrée en ms (12 secondes)
 
     let r2Index = 0;
     let r2Elapsed = 0;
@@ -691,25 +961,32 @@
     const r2Indicator = document.getElementById("r2-page-indicator");
     const r2TimerBar = document.getElementById("r2-timer-bar");
 
-    r2Img.onerror = function() {
+    r2Img.onerror = function () {
         r2Img.style.display = "none";
         r2Fallback.style.display = "flex";
     };
 
-    r2Img.onload = function() {
+    r2Img.onload = function () {
         r2Fallback.style.display = "none";
         r2Img.style.display = "block";
         r2Img.style.opacity = "1";
     };
 
     function showR2Entry(idx) {
-        if (!R2_JOURNAL_ENTRIES || R2_JOURNAL_ENTRIES.length === 0) return;
-        r2Index = (idx + R2_JOURNAL_ENTRIES.length) % R2_JOURNAL_ENTRIES.length;
-        r2Elapsed = 0;
+        if (!Array.isArray(R2_JOURNAL_ENTRIES) || R2_JOURNAL_ENTRIES.length === 0) {
+            r2Img.style.display = "none";
+            r2Fallback.style.display = "flex";
+            r2Indicator.innerText = "ENTRÉE 00 / 00";
+            return;
+        }
 
-        const entry = R2_JOURNAL_ENTRIES[r2Index];
-        r2Img.style.opacity = "0.25";
-        r2Img.src = entry.image;
+        r2Index = ((idx % R2_JOURNAL_ENTRIES.length) + R2_JOURNAL_ENTRIES.length) % R2_JOURNAL_ENTRIES.length;
+        r2Elapsed = 0;
+        r2TimerBar.style.width = "0%";
+
+        const entry = R2_JOURNAL_ENTRIES[r2Index] || {};
+        r2Img.style.opacity = "0.2";
+        r2Img.src = entry.image || "";
         r2Caption.innerText = entry.caption || "TRANSMISSION MÉMOIRE ASTROMECH";
 
         const curStr = String(r2Index + 1).padStart(2, "0");
@@ -725,12 +1002,12 @@
         showR2Entry(r2Index - 1);
     }
 
-    // Lancement initial du Journal de R2
+    // Affichage initial de la première entrée du Journal de R2
     showR2Entry(0);
 
-    // Rotation automatique si plusieurs images sont configurées
+    // Défilement automatique si plusieurs entrées sont définies
     setInterval(() => {
-        if (R2_JOURNAL_ENTRIES.length > 1) {
+        if (Array.isArray(R2_JOURNAL_ENTRIES) && R2_JOURNAL_ENTRIES.length > 1) {
             r2Elapsed += 250;
             const pct = Math.min((r2Elapsed / R2_SLIDE_DURATION) * 100, 100);
             r2TimerBar.style.width = pct + "%";
@@ -738,36 +1015,38 @@
             if (r2Elapsed >= R2_SLIDE_DURATION) {
                 nextR2Entry();
             }
-        } else {
+        } else if (Array.isArray(R2_JOURNAL_ENTRIES) && R2_JOURNAL_ENTRIES.length === 1) {
             r2TimerBar.style.width = "100%";
         }
     }, 250);
 
     /* =========================================================================
-       SYSTÈME DE LOGS & INTÉGRATION GARRY'S MOD
+       SYSTÈME DE LOGS & HOOKS OFFICIELS GARRY'S MOD
        ========================================================================= */
     const log = document.getElementById("log");
     const progress = document.getElementById("progress");
     const status = document.getElementById("status");
     const counter = document.getElementById("counter");
+    const infoFilesCount = document.getElementById("info-files-count");
 
     let percent = 0;
     let currentMsgIndex = 0;
-    let totalFiles = 100;
+    let totalFiles = 0;
     let neededFiles = 0;
 
     const messages = [
-        "Établissement de la liaison prioritaire avec le Commandement Kuat...",
-        "Authentification des identifiants Holonet...",
-        "Chargement des directives impériales et règles d'engagement...",
+        "Établissement de la liaison prioritaire avec le Commandement de Kuat...",
+        "Vérification des accréditations de la Flotte Aquis — 7e Armée...",
+        "Chargement des directives impériales et protocoles des chantiers navals...",
         "Synchronisation des archives mémoire de l'unité R2...",
-        "Calibration de l'équipement lourd et des transmissions radio...",
-        "Vérification des protocoles de sécurité du secteur...",
-        "Validation de l'affectation de l'escouade...",
-        "Réseau Holonet stabilisé. Prêt pour le déploiement !"
+        "Calibration des systèmes de défense et des fréquences Holonet...",
+        "Contrôle des registres d'armement et de logistique impériale...",
+        "Affectation de l'opérateur au théâtre d'opérations...",
+        "Liaison stabilisée. Préparation au déploiement !"
     ];
 
     function addLine(text) {
+        if (!text) return;
         const entry = document.createElement("div");
         entry.className = "log-entry";
         entry.innerText = text;
@@ -784,46 +1063,62 @@
         counter.innerText = clamped + "%";
     }
 
-    // Fonction native appelée automatiquement par Garry's Mod au début de la connexion
+    function updateFilesCounter() {
+        const count = totalFiles > 0 ? totalFiles : neededFiles;
+        infoFilesCount.innerText = String(Math.max(0, count)).padStart(3, "0");
+    }
+
+    // Hook Garry's Mod : informations générales de la partie
     function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
         if (mapname) {
-            document.getElementById("info-map").innerText = mapname.toUpperCase();
+            document.getElementById("info-map").innerText = String(mapname).toUpperCase();
         }
         if (maxplayers) {
             document.getElementById("info-slots").innerText = maxplayers + " EFFECTIFS";
         }
         if (gamemode) {
-            document.getElementById("info-gamemode").innerText = gamemode.toUpperCase();
+            document.getElementById("info-gamemode").innerText = String(gamemode).toUpperCase();
         }
-        addLine("Connexion au secteur : " + (mapname || "Inconnu"));
+        addLine("Connexion au secteur : " + (mapname || "KUAT_ORBIT"));
     }
 
+    // Hook Garry's Mod : nombre de fichiers restants
     function SetFilesNeeded(needed) {
-        neededFiles = needed;
-        addLine("Modules tactiques à synchroniser : " + needed);
+        neededFiles = Number(needed) || 0;
+        updateFilesCounter();
+        addLine("Modules tactiques restants : " + neededFiles);
     }
 
+    // Hook Garry's Mod : nombre total de fichiers
     function SetFilesTotal(total) {
-        totalFiles = total;
+        totalFiles = Number(total) || 0;
+        updateFilesCounter();
     }
 
+    // Hook Garry's Mod : fichier en cours de téléchargement
     function DownloadingFile(filename) {
         status.innerText = "Téléchargement : " + filename;
         addLine("Réception : " + filename);
 
         if (neededFiles > 0 && totalFiles > 0) {
-            let filesDownloaded = Math.max(0, totalFiles - neededFiles);
-            let dynamicPercent = (filesDownloaded / totalFiles) * 100;
+            const filesDownloaded = Math.max(0, totalFiles - neededFiles);
+            const dynamicPercent = (filesDownloaded / totalFiles) * 100;
             updateProgress(Math.min(dynamicPercent, 99));
         }
     }
 
+    // Hook Garry's Mod : changement d'étape de chargement
     function SetStatusChanged(statusText) {
         let frenchStatus = statusText;
-        if (statusText === "Getting Addon Info") frenchStatus = "Analyse des modules d'armement impérial...";
-        else if (statusText === "Mounting Addons") frenchStatus = "Montage des équipements de la flotte...";
-        else if (statusText === "Workshop Complete") frenchStatus = "Vérification des registres Workshop terminée.";
-        else if (statusText === "Sending client info") frenchStatus = "Transmission des identifiants opérateur...";
+        if (statusText === "Getting Addon Info") {
+            frenchStatus = "Analyse des modules d'armement impérial...";
+        } else if (statusText === "Mounting Addons") {
+            frenchStatus = "Montage des équipements de la Flotte Aquis...";
+        } else if (statusText === "Workshop Complete") {
+            frenchStatus = "Vérification des registres Workshop terminée.";
+        } else if (statusText === "Sending client info") {
+            frenchStatus = "Transmission des identifiants opérateur...";
+        }
 
         status.innerText = frenchStatus;
         addLine(frenchStatus);
@@ -833,7 +1128,7 @@
         }
     }
 
-    // Simulation automatique uniquement si ouvert hors Garry's Mod (ex: navigateur web)
+    // Simulation automatique uniquement en aperçu navigateur (hors Garry's Mod)
     function simulateLoad() {
         if (percent < 100) {
             percent += Math.floor(Math.random() * 6) + 3;
@@ -847,24 +1142,29 @@
             }
             setTimeout(simulateLoad, 550);
         } else {
-            status.innerText = "Déploiement immédiat sur le théâtre d'opérations...";
+            status.innerText = "Déploiement imminent sur le théâtre d'opérations...";
             addLine("Décret exécuté : POUR L'EMPIRE DE KUAT !");
         }
     }
 
+    // Lecture audio ambiante (music.mp3)
     const music = document.getElementById("music");
+    const infoAudio = document.getElementById("info-audio");
+
     setTimeout(() => {
+        if (!music) return;
         music.volume = 0.08;
         music.play().then(() => {
-            document.getElementById("info-audio").innerText = "AUDIO ACTIF";
+            infoAudio.innerText = "CANAL ACTIF";
         }).catch(() => {
-            document.getElementById("info-audio").innerText = "EN VEILLE";
+            infoAudio.innerText = "EN VEILLE";
         });
     }, 800);
 
     if (!navigator.userAgent.includes("GMod")) {
         document.getElementById("info-map").innerText = "RP_KUAT_SHIPYARDS";
         document.getElementById("info-slots").innerText = "64 EFFECTIFS";
+        infoFilesCount.innerText = "128";
         setTimeout(simulateLoad, 400);
     }
 </script>
